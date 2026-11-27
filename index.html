@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terjemah Suara</title>
+<meta name="theme-color" content="#4f46e5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="atas">
+    <div class="merek"><img src="ikon.svg" alt="" width="32" height="32"><b>Terjemah Suara</b></div>
+    <button class="ikonbtn" id="btnAtur" aria-label="Pengaturan penyedia terjemahan">⚙</button>
+  </header>
+  <div class="proto" role="note"><b>Prototipe:</b> pengenalan suara gratis bawaan browser (paling stabil di Chrome; suara dikirim ke server Google oleh Chrome). Terjemahan otomatis butuh kunci API milikmu sendiri, atau pakai mode "Salin ke Google Translate".</div>
+  <div id="peringatan" class="peringatan" hidden></div>
+
+  <main class="percakapan" id="log" aria-live="polite">
+    <div class="kosong" id="kosong">
+      <p><b>Cara pakai:</b> tekan tombol bahasa milik orang yang berbicara, bicara, lalu lepas/tekan lagi. Hasil terjemahan dibacakan otomatis.</p>
+      <p class="kecil">Penyedia saat ini: <span id="labelPenyedia">-</span></p>
+    </div>
+  </main>
+
+  <form class="ketik" id="formKetik">
+    <label for="teksManual" class="sr">Ketik teks</label>
+    <input id="teksManual" placeholder="Atau ketik di sini…" autocomplete="off">
+    <select id="arahManual" aria-label="Arah terjemahan"><option value="id">ID → EN</option><option value="en">EN → ID</option></select>
+    <button id="btnKirim" class="kecilbtn">Terjemahkan</button>
+  </form>
+
+  <footer class="bawah">
+    <button class="mik" data-bahasa="id" id="mikId" aria-pressed="false"><span class="bulat">🎙</span><span>Bahasa Indonesia</span><small>id-ID</small></button>
+    <button class="mik en" data-bahasa="en" id="mikEn" aria-pressed="false"><span class="bulat">🎙</span><span>English</span><small>en-US</small></button>
+  </footer>
+  <p class="kredit-maliki">Template oleh <a href="https://malikisaputra.biz.id" target="_blank" rel="noopener">@malikisaputra</a></p>
+</div>
+
+<dialog id="dlgAtur">
+  <form method="dialog" id="formAtur">
+    <h2>Penyedia terjemahan</h2>
+    <fieldset>
+      <legend class="sr">Pilih penyedia</legend>
+      <label class="opsi"><input type="radio" name="penyedia" value="google"> <span><b>Salin ke Google Translate</b><br><small>Gratis, tanpa kunci. Membuka tab Google Translate berisi teksmu; hasil tidak dibacakan otomatis.</small></span></label>
+      <label class="opsi"><input type="radio" name="penyedia" value="openai"> <span><b>API kompatibel OpenAI</b><br><small>OpenAI, OpenRouter, Groq, atau server lokal (Ollama/LM Studio) yang punya <code>/chat/completions</code>.</small></span></label>
+      <label class="opsi"><input type="radio" name="penyedia" value="gemini"> <span><b>Google Gemini API</b><br><small>Kunci dari Google AI Studio.</small></span></label>
+    </fieldset>
+    <div id="grupOpenai" class="grup">
+      <label>Endpoint dasar <input name="oaUrl" placeholder="https://api.openai.com/v1"></label>
+      <label>Model <input name="oaModel" placeholder="gpt-4o-mini"></label>
+      <label>Kunci API <input name="oaKey" type="password" autocomplete="off" placeholder="sk-…"></label>
+    </div>
+    <div id="grupGemini" class="grup">
+      <label>Model <input name="gmModel" placeholder="gemini-2.0-flash"></label>
+      <label>Kunci API <input name="gmKey" type="password" autocomplete="off" placeholder="AIza…"></label>
+    </div>
+    <label class="cek"><input type="checkbox" name="bacakan"> Bacakan hasil terjemahan</label>
+    <p class="catatan">Kunci disimpan hanya di browser ini (localStorage) dan dikirim langsung ke penyedia yang kamu pilih. Jangan pakai di komputer umum. Biaya API ditanggung akunmu.</p>
+    <div class="aksi"><button value="batal" class="kecilbtn abu">Batal</button><button value="simpan" class="kecilbtn" id="btnSimpan">Simpan</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

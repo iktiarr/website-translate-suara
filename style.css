@@ -1,0 +1,49 @@
+/* kredit-maliki: Template oleh Maliki Saputra (@malikisaputra) — https://malikisaputra.biz.id. Lisensi Nonkomersial Maliki Studio: wajib kredit, dilarang dijual (lihat LICENSE). */
+:root{--utama:#4f46e5;--aksen:#0d9488;--latar:#f4f4fb;--panel:#fff;--teks:#16162a;--redup:#5d5d78;--garis:#e3e3f0;--r:18px;font-family:"DM Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--latar:#0f0f1a;--panel:#191928;--teks:#ececf6;--redup:#a3a3bd;--garis:#2a2a3d}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--latar);color:var(--teks)}
+.app{max-width:760px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.atas{display:flex;justify-content:space-between;align-items:center;padding:4px 0 10px}
+.merek{display:flex;gap:10px;align-items:center;font-size:18px}
+.ikonbtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--garis);background:var(--panel);color:var(--teks);font-size:20px;cursor:pointer}
+.proto{font-size:12.5px;background:color-mix(in srgb,#f59e0b 14%,var(--panel));border:1px solid color-mix(in srgb,#f59e0b 40%,transparent);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.peringatan{font-size:13px;background:color-mix(in srgb,#dc2626 12%,var(--panel));border:1px solid color-mix(in srgb,#dc2626 35%,transparent);border-radius:10px;padding:8px 12px;margin-bottom:10px}
+.percakapan{flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;padding:6px 0 12px;min-height:240px}
+.kosong{margin:auto;text-align:center;color:var(--redup);max-width:420px}.kecil{font-size:13px}
+.gel{max-width:86%;background:var(--panel);border:1px solid var(--garis);border-radius:var(--r);padding:12px 14px;animation:muncul .3s cubic-bezier(.34,1.4,.64,1) both}
+.gel.en{align-self:flex-end;border-color:color-mix(in srgb,var(--aksen) 40%,var(--garis))}
+.gel .asal{font-size:13px;color:var(--redup)}.gel .hasil{font-size:19px;font-weight:700;margin-top:4px}
+.gel .meta{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.gel .meta button,.gel .meta a{font:600 12px inherit;font-family:inherit;border:1px solid var(--garis);background:transparent;color:var(--teks);border-radius:999px;padding:6px 10px;cursor:pointer;text-decoration:none}
+@keyframes muncul{from{opacity:0;transform:translateY(8px) scale(.98)}}
+.ketik{display:flex;gap:8px;margin-bottom:10px}
+.ketik input{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--garis);background:var(--panel);color:var(--teks);padding:0 12px;font:inherit}
+.ketik select{height:44px;border-radius:12px;border:1px solid var(--garis);background:var(--panel);color:var(--teks);font:inherit}
+.kecilbtn{height:44px;border:0;border-radius:12px;background:var(--utama);color:#fff;font:700 14px inherit;font-family:inherit;padding:0 14px;cursor:pointer}
+.kecilbtn.abu{background:var(--garis);color:var(--teks)}
+.bawah{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mik{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:var(--r);border:0;background:var(--utama);color:#fff;font:700 15px inherit;font-family:inherit;cursor:pointer;transition:transform .15s}
+.mik.en{background:var(--aksen)}.mik small{opacity:.8;font-weight:400}
+.mik:active{transform:scale(.97)}
+.mik .bulat{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:24px}
+.mik[aria-pressed="true"] .bulat{animation:dengar 1.1s infinite;background:rgba(255,255,255,.32)}
+@keyframes dengar{0%{box-shadow:0 0 0 0 rgba(255,255,255,.55)}100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.mik:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--utama);outline-offset:2px}
+.kredit-maliki{text-align:center;font-size:12px;opacity:.7;margin:10px 0 0}.kredit-maliki a{color:inherit}
+dialog{border:0;border-radius:var(--r);background:var(--panel);color:var(--teks);width:min(520px,calc(100% - 24px));padding:20px}
+dialog[open]{animation:muncul .3s both}dialog::backdrop{background:rgba(10,10,25,.5);backdrop-filter:blur(3px)}
+dialog h2{margin:0 0 12px}fieldset{border:0;padding:0;margin:0 0 10px;display:grid;gap:8px}
+.opsi{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--garis);border-radius:12px;padding:10px;cursor:pointer}
+.opsi:has(input:checked){border-color:var(--utama);background:color-mix(in srgb,var(--utama) 8%,var(--panel))}
+.opsi small{color:var(--redup)}.grup{display:grid;gap:8px;margin:8px 0}
+.grup label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.grup input{height:42px;border-radius:10px;border:1px solid var(--garis);background:var(--latar);color:var(--teks);padding:0 10px;font:inherit}
+.cek{display:flex;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.catatan{font-size:12.5px;color:var(--redup)}.aksi{display:flex;justify-content:flex-end;gap:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--teks);color:var(--latar);padding:10px 16px;border-radius:12px;font-size:14px;transition:.3s;pointer-events:none;max-width:90%}
+.toast.tampil{opacity:1;transform:translate(-50%,0)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+code{font-size:12px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
