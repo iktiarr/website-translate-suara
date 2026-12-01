@@ -153,5 +153,4 @@
   cekDukungan(); labelPenyedia(); ikat();
   if (/[?&]demo/.test(location.search)) demo();
   if ('speechSynthesis' in window) speechSynthesis.getVoices();
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
